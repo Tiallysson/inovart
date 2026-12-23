@@ -1,7 +1,10 @@
 'use client';
 
 import Image from "next/image";
+import { Archivo } from "next/font/google";
 import { InstagramOutlined } from "@ant-design/icons";
+
+const archivo = Archivo({ subsets: ["latin"], weight: "800" });
 
 export default function Footer() {
   return (
@@ -49,15 +52,19 @@ export default function Footer() {
 
           <div className="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
             <p className="font-medium">© {new Date().getFullYear()} Inovart Design. Todos os direitos reservados.</p>
-            <p>
-              Desenvolvido por{' '}
+            <p className="flex items-center gap-2">
+              Desenvolvido por
               <a
-                href="https://instagram.com/tiallyssoncosta"
+                href="https://portal.tiallysson.dev/"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-zinc-700 hover:text-orange-500 transition-colors"
+                rel="noopener"
+                aria-label="Tiallysson, abrir o site do desenvolvedor"
+                className="group inline-flex items-center gap-1.5 py-1"
               >
-                Tiallysson Costa
+                <span aria-hidden="true" className="block h-3.5 w-3.5 bg-[#1157d0]" />
+                <span className={`${archivo.className} tracking-[0.04em] text-[#201e1d] transition-colors group-hover:text-[#1157d0]`}>
+                  TIALLYSSON
+                </span>
               </a>
             </p>
           </div>
